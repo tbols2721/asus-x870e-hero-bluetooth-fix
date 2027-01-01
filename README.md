@@ -230,3 +230,7 @@ The separate [XFCE AirPods integration](https://github.com/tbols2721/xfce-airpod
 builds on [Kavish Devar's LibrePods](https://github.com/librepods-org/librepods)
 and [GM's omarchy-pods](https://github.com/thisisgm/omarchy-pods). Those projects
 provide AirPods controls and are optional for basic controller initialization.
+
+## Automated security checks
+
+CI scans the committed snapshot with checksum-verified, redacted Gitleaks (not Git history). It parses tracked Python and shell code, runs Ruff's four unsafe-execution checks and ShellCheck error-level diagnostics. The extensionless Python utility scripts are checked explicitly; there is no separate CodeQL run, since these files are not ordinary Python package sources. The driver source-hash manifest, localized patch metadata and no-autoinstall flag are checked; no driver or firmware is fetched, installed, compiled or loaded. There is no resolved Python package dependency graph for this tool; OS and external source dependencies are outside advisory-audit coverage. No device, installer or live system operation is run.
